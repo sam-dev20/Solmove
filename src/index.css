@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  /* SOLMOVES Core Palette */
+  --color-forest: #123B2B;
+  --color-deep-forest: #0B281E;
+  --color-gold: #C8944B;
+  --color-soft-gold: #D8A65F;
+  --color-walnut: #805239;
+  --color-ivory: #F8F5EF;
+  --color-sand: #EDE7DC;
+  --color-surface: #FFFFFF;
+  --color-charcoal: #202722;
+  --color-muted: #5C625B;
+  --color-border: #E2DCD1;
+
+  /* SOLMOVES Motion Tokens */
+  --motion-fast: 160ms;
+  --motion-ui: 200ms;
+  --motion-reveal: 480ms;
+  --motion-hero: 760ms;
+
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  overflow-x: hidden;
+}
+
+.font-bangla {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+}
+
+.font-english {
+  font-family: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+.font-english-display {
+  font-family: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Balanced headline wrapping to avoid orphan trailing words */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Hero initial calm entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroProductSettle {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes goldLineDraw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-copy {
+  animation: heroFadeUp var(--motion-hero) var(--ease-emphasized) both;
+}
+
+.animate-hero-copy-delay {
+  animation: heroFadeUp var(--motion-hero) var(--ease-emphasized) 90ms both;
+}
+
+.animate-hero-cta {
+  animation: heroFadeUp var(--motion-hero) var(--ease-emphasized) 160ms both;
+}
+
+.animate-hero-product {
+  animation: heroProductSettle var(--motion-hero) var(--ease-emphasized) 80ms both;
+}
+
+.animate-gold-line {
+  transform-origin: left center;
+  animation: goldLineDraw 640ms var(--ease-emphasized) 180ms both;
+}
+
+/* Scroll-triggered section reveal (progressive enhancement: visible if observer unavailable) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--motion-reveal) var(--ease-emphasized),
+    transform var(--motion-reveal) var(--ease-emphasized);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-stagger-1 {
+  transition-delay: 60ms;
+}
+.reveal-stagger-2 {
+  transition-delay: 120ms;
+}
+.reveal-stagger-3 {
+  transition-delay: 180ms;
+}
+
+/* Clean focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

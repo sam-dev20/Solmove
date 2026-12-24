@@ -1,0 +1,6 @@
+{
+  "name": "SOLMOVES — Growth in Motion",
+  "description": "SOLMOVES Bangladesh — Sculptural walnut-framed manual walking treadmill designed for steady everyday movement at home.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
